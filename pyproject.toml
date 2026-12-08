@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fail-closed-ai-guardrails"
+version = "0.1.0"
+description = "Deterministic Python guardrails for production AI systems: 4-state risk engine, $0 budget gates, and hard LLM timeout fallbacks."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Aman Kachaganov", email = "aman.kachaganov1@gmail.com" }]
+dependencies = [
+    "pydantic>=2.8.0",
+    "fastapi>=0.115.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+    "httpx>=0.27.0",
+    "uvicorn>=0.30.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
